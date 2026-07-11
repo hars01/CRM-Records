@@ -2,7 +2,7 @@
 
 > AI-powered CSV import tool that maps any lead export (Facebook, Google Ads, Excel) to the GrowEasy CRM schema using Google Gemini.
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.5-blue)](https://www.typescriptlang.org/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-5.5-blue)](https://www.typescriptlang.org/)
 [![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
 [![Express](https://img.shields.io/badge/Express-4.19-green)](https://expressjs.com/)
 [![Chakra UI](https://img.shields.io/badge/Chakra_UI-2.10-teal)](https://chakra-ui.com/)
