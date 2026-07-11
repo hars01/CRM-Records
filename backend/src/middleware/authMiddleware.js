@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 import { createError } from './errorHandler.js';
+import { config } from '../config/index.js';
 
 export const protect = async (req, res, next) => {
   try {
@@ -18,7 +19,7 @@ export const protect = async (req, res, next) => {
     }
 
     try {
-      const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback_secret');
+      const decoded = jwt.verify(token, config.JWT_SECRET);
       req.user = await User.findById(decoded.id).select('-password');
       if (!req.user || req.user.isDeleted) {
         return next(createError('User not found or deleted', 401));

@@ -13,7 +13,9 @@
 - 🎨 **4-step UI** — Upload → Preview → Confirm → Results
 - 📊 **TanStack Table** — Paginated, scrollable, responsive tables
 - 🚀 **Fast CSV parsing** — Papaparse in-browser, csv-parse on server
-- 🔒 **Secure** — File validation, rate limiting, CORS, Helmet headers
+- 🔒 **Secure** — JWT Authentication, Role-Based Access Control (RBAC), Rate limiting, CORS, Helmet headers
+- 👥 **Role Management** — Owner, Manager, Sales Executive, and Support hierarchies
+- 📅 **Meetings & Tasks** — Built-in assignment and scheduling modules
 - 📦 **Export** — Download results as CSV or JSON
 - 🌙 **Dark mode** — Full dark/light theme
 
@@ -81,6 +83,27 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 4. Activate Owner Account
+1. Go to `http://localhost:3000/login`
+2. Switch to the **Owner Activate** tab.
+3. Enter your configured `OWNER_ACCESS_CODE` (default: `OWNER-ACTIVATE-2024`).
+4. Set up your name, email, and password.
+5. You can now use these credentials to log in, and you can create Managers, Sales Executives, and Support staff from the **Team Members** page.
+
+## Role-Based Access Control (RBAC)
+
+GrowEasy CRM enforces strict access control across both the Frontend UI and Backend APIs.
+
+### Roles & Permissions
+- **OWNER**: Full system access. Can view all data, assign leads to Managers, create any employee role (except another Owner), and configure system settings.
+- **MANAGER**: Can view and manage data assigned to their team. Can create and manage Sales Executives and Support staff.
+- **SALES_EXECUTIVE**: Can only view their own profile, their assigned leads, and their own tasks/meetings.
+- **SUPPORT**: Can view assigned support tickets and their own tasks/meetings. Cannot own leads.
+
+### Features
+- **Strict Hierarchy**: Higher roles can create and manage lower roles. Soft-deletion is used to prevent accidental data loss.
+- **Audit Logging**: Important actions (Employee creation, Lead assignment, Meeting scheduling, Login) are silently logged to the database.
 
 ## API Reference
 
@@ -182,6 +205,10 @@ CRM/
 | `FRONTEND_URL` | `http://localhost:3000` | CORS allowed origin |
 | `MAX_FILE_SIZE_MB` | `5` | Maximum CSV file size |
 | `MAX_ROWS_PER_BATCH` | `20` | Rows sent per LLM call |
+| `MONGO_URI` | `mongodb://localhost:27017/groweasy` | MongoDB Connection URI |
+| `JWT_SECRET` | `fallback_secret` | Secret key for signing JWTs |
+| `JWT_EXPIRE` | `30d` | Expiration time for JWTs |
+| `OWNER_ACCESS_CODE` | `OWNER-ACTIVATE-2024` | Secret code to activate the first OWNER account |
 
 ## License
 

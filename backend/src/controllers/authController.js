@@ -2,10 +2,11 @@ import jwt from 'jsonwebtoken';
 import { User } from '../models/User.js';
 import { AuditLog } from '../models/AuditLog.js';
 import { createError } from '../middleware/errorHandler.js';
+import { config } from '../config/index.js';
 
 const generateTokenResponse = (user, statusCode, res) => {
-  const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET || 'fallback_secret', {
-    expiresIn: process.env.JWT_EXPIRE || '30d',
+  const token = jwt.sign({ id: user._id, role: user.role }, config.JWT_SECRET, {
+    expiresIn: config.JWT_EXPIRE,
   });
 
   const options = {

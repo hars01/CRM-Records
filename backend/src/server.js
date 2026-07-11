@@ -15,10 +15,10 @@ const startServer = async () => {
       email: 'admin@groweasy.com',
       password: 'temp', // will be overwritten on activation
       role: 'OWNER',
-      accessCode: 'OWNER-ACTIVATE-2024',
+      accessCode: config.OWNER_ACCESS_CODE,
       isFirstLogin: true
     });
-    logger.info('Initial OWNER seeded with accessCode: OWNER-ACTIVATE-2024');
+    logger.info(`Initial OWNER seeded with accessCode: ${config.OWNER_ACCESS_CODE}`);
   }
 
   const app = createApp();

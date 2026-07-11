@@ -22,16 +22,11 @@ const userSchema = new mongoose.Schema(
 );
 
 // Hash password before saving
-userSchema.pre('save', async function (next) {
-  if (!this.isModified('password')) return next();
-  try {
-    const bcrypt = await import('bcryptjs');
-    const salt = await bcrypt.default.genSalt(10);
-    this.password = await bcrypt.default.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+userSchema.pre('save', async function () {
+  if (!this.isModified('password')) return;
+  const bcrypt = await import('bcryptjs');
+  const salt = await bcrypt.default.genSalt(10);
+  this.password = await bcrypt.default.hash(this.password, salt);
 });
 
 // Compare password

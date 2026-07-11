@@ -9,6 +9,18 @@ const api = axios.create({
   timeout: 300_000, // 5 minutes for large AI calls
 });
 
+import Cookies from 'js-cookie';
+
+api.interceptors.request.use((config) => {
+  const token = Cookies.get('token');
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+}, (error) => {
+  return Promise.reject(error);
+});
+
 export async function importCsv(file, onUploadProgress) {
   const formData = new FormData();
   formData.append('file', file);
