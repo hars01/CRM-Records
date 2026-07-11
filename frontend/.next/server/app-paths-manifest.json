@@ -1,1 +1,19 @@
-{}
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/ad-accounts/page": "app/ad-accounts/page.js",
+  "/engage-leads/page": "app/engage-leads/page.js",
+  "/login/page": "app/login/page.js",
+  "/api-center/page": "app/api-center/page.js",
+  "/page": "app/page.js",
+  "/business-center/page": "app/business-center/page.js",
+  "/lead-sources/page": "app/lead-sources/page.js",
+  "/crm-fields/page": "app/crm-fields/page.js",
+  "/generate-leads/page": "app/generate-leads/page.js",
+  "/manage-leads/[id]/page": "app/manage-leads/[id]/page.js",
+  "/meetings/page": "app/meetings/page.js",
+  "/manage-leads/page": "app/manage-leads/page.js",
+  "/team-members/page": "app/team-members/page.js",
+  "/tele-calling/page": "app/tele-calling/page.js",
+  "/whatsapp/page": "app/whatsapp/page.js",
+  "/user-profile/page": "app/user-profile/page.js"
+}

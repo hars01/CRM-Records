@@ -4,6 +4,10 @@ node_modules/
 .pnp.js
 
 # Build outputs
+.next/
+.dist/
+out/
+
 
 # Environment variables (NEVER commit these!)
 .env
