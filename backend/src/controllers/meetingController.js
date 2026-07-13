@@ -44,9 +44,9 @@ export async function updateMeeting(req, res, next) {
     if (!meeting) return next(createError('Meeting not found', 404));
 
     if (req.user.role !== 'OWNER' && req.user.role !== 'MANAGER' && req.user.role !== 'SALES_EXECUTIVE' && req.user.role !== 'SUPPORT') {
-         return next(createError('Unauthorized to update this meeting', 403));
+      return next(createError('Unauthorized to update this meeting', 403));
     }
-    
+
     // Non-managers can only update status if they are attendees, but the UI is mostly simple. 
     // Let's just allow update for now or restrict it based on requirement.
     // "Employees can: View Assigned Meetings, Accept, Reject, Mark Completed"

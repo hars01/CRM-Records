@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
-import { 
-  Box, Flex, VStack, Text, Input, Button, 
-  Tabs, TabList, TabPanels, Tab, TabPanel, 
-  useToast, Heading, Icon, FormLabel, FormControl 
+import {
+  Box, Flex, VStack, Text, Input, Button,
+  Tabs, TabList, TabPanels, Tab, TabPanel,
+  useToast, Heading, Icon, FormLabel, FormControl
 } from '@chakra-ui/react';
 import { FiTrendingUp, FiLock, FiUser, FiMail } from 'react-icons/fi';
 import { useAuth } from '@/context/AuthContext';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -22,10 +24,17 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/v1/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password })
+      // const res = await fetch('http://localhost:5000/api/v1/auth/login', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ email, password })
+      // });
+      const res = await fetch(`${API_URL}/api/v1/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email, password }),
       });
       const data = await res.json();
       if (data.success) {
@@ -44,10 +53,22 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:5000/api/v1/auth/activate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accessCode, name, email, password })
+      // const res = await fetch('http://localhost:5000/api/v1/auth/activate', {
+      //   method: 'POST',
+      //   headers: { 'Content-Type': 'application/json' },
+      //   body: JSON.stringify({ accessCode, name, email, password })
+      // });
+      const res = await fetch(`${API_URL}/api/v1/auth/activate`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          accessCode,
+          name,
+          email,
+          password,
+        }),
       });
       const data = await res.json();
       if (data.success) {
@@ -75,33 +96,33 @@ export default function LoginPage() {
             <Tab>Employee Login</Tab>
             <Tab>Owner Activate</Tab>
           </TabList>
-          
+
           <TabPanels>
             <TabPanel px={0}>
               <form onSubmit={handleLogin}>
                 <VStack spacing={4}>
                   <FormControl isRequired>
                     <FormLabel>Email</FormLabel>
-                    <Input 
-                      type="email" 
-                      value={email} 
-                      onChange={(e) => setEmail(e.target.value)} 
-                      placeholder="Enter your email" 
+                    <Input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Enter your email"
                     />
                   </FormControl>
                   <FormControl isRequired>
                     <FormLabel>Password</FormLabel>
-                    <Input 
-                      type="password" 
-                      value={password} 
-                      onChange={(e) => setPassword(e.target.value)} 
-                      placeholder="Enter your password" 
+                    <Input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Enter your password"
                     />
                   </FormControl>
-                  <Button 
-                    type="submit" 
-                    colorScheme="teal" 
-                    width="full" 
+                  <Button
+                    type="submit"
+                    colorScheme="teal"
+                    width="full"
                     isLoading={loading}
                   >
                     Log In
@@ -109,50 +130,50 @@ export default function LoginPage() {
                 </VStack>
               </form>
             </TabPanel>
-            
+
             <TabPanel px={0}>
               <form onSubmit={handleActivate}>
                 <VStack spacing={4}>
                   <FormControl isRequired>
                     <FormLabel>Access Code</FormLabel>
-                    <Input 
-                      type="text" 
-                      value={accessCode} 
-                      onChange={(e) => setAccessCode(e.target.value)} 
-                      placeholder="OWNER-ACTIVATE-XXXX" 
+                    <Input
+                      type="text"
+                      value={accessCode}
+                      onChange={(e) => setAccessCode(e.target.value)}
+                      placeholder="OWNER-ACTIVATE-XXXX"
                     />
                   </FormControl>
                   <FormControl isRequired>
                     <FormLabel>Full Name</FormLabel>
-                    <Input 
-                      type="text" 
-                      value={name} 
-                      onChange={(e) => setName(e.target.value)} 
-                      placeholder="Your name" 
+                    <Input
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your name"
                     />
                   </FormControl>
                   <FormControl isRequired>
                     <FormLabel>Email</FormLabel>
-                    <Input 
-                      type="email" 
-                      value={email} 
-                      onChange={(e) => setEmail(e.target.value)} 
-                      placeholder="Owner email" 
+                    <Input
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="Owner email"
                     />
                   </FormControl>
                   <FormControl isRequired>
                     <FormLabel>Set Password</FormLabel>
-                    <Input 
-                      type="password" 
-                      value={password} 
-                      onChange={(e) => setPassword(e.target.value)} 
-                      placeholder="Create a password" 
+                    <Input
+                      type="password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="Create a password"
                     />
                   </FormControl>
-                  <Button 
-                    type="submit" 
-                    colorScheme="teal" 
-                    width="full" 
+                  <Button
+                    type="submit"
+                    colorScheme="teal"
+                    width="full"
                     isLoading={loading}
                   >
                     Activate & Log In

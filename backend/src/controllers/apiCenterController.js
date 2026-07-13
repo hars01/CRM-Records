@@ -13,7 +13,7 @@ export async function createAPIKey(req, res, next) {
 
     const apiKey = new APIKey({ name, key });
     await apiKey.save();
-    
+
     // Only return the actual key once during creation
     res.status(201).json({ success: true, data: { _id: apiKey._id, name: apiKey.name, key: apiKey.key, createdAt: apiKey.createdAt } });
   } catch (err) {

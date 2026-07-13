@@ -29,12 +29,24 @@ export function createApp() {
 
   app.use(helmet());
 
+  // app.use(
+  //   cors({
+  //     origin: [config.FRONTEND_URL, 'http://localhost:3000'],
+  //     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  //     allowedHeaders: ['Content-Type', 'Authorization'],
+  //   }),
+  // );
   app.use(
     cors({
-      origin: [config.FRONTEND_URL, 'http://localhost:3000'],
-      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization'],
-    }),
+      origin: [
+        "http://localhost:3000",
+        "https://hiharshcrm.vercel.app",
+        config.FRONTEND_URL,
+      ],
+      credentials: true,
+      methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+      allowedHeaders: ["Content-Type", "Authorization"],
+    })
   );
 
   app.use(express.json({ limit: '1mb' }));
@@ -63,10 +75,10 @@ export function createApp() {
   });
 
   app.use('/api/v1/auth', authRoutes);
-  
+
   // Protect all other v1 routes
   app.use('/api/v1', protect);
-  
+
   app.use('/api/v1/import', importRoutes);
   app.use('/api/v1/leads', leadRoutes);
   app.use('/api/v1/activities', activityRoutes);

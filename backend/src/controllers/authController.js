@@ -24,10 +24,10 @@ const generateTokenResponse = (user, statusCode, res) => {
 export const ownerActivate = async (req, res, next) => {
   try {
     const { accessCode, name, email, password } = req.body;
-    
+
     // Check if owner with this access code exists
     const owner = await User.findOne({ accessCode, role: 'OWNER', isFirstLogin: true });
-    
+
     if (!owner) {
       return next(createError('Invalid access code or account already activated', 400));
     }
@@ -64,7 +64,7 @@ export const login = async (req, res, next) => {
     }
 
     if (user.role === 'OWNER' && user.isFirstLogin) {
-       return next(createError('Account not activated. Please use the activation link.', 401));
+      return next(createError('Account not activated. Please use the activation link.', 401));
     }
 
     const isMatch = await user.comparePassword(password);

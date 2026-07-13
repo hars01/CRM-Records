@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { 
-  Box, Text, Flex, Heading, Button, Table, Thead, Tbody, Tr, Th, Td, Badge, 
+import {
+  Box, Text, Flex, Heading, Button, Table, Thead, Tbody, Tr, Th, Td, Badge,
   IconButton, useToast, Spinner, Modal, ModalOverlay, ModalContent, ModalHeader,
   ModalBody, ModalCloseButton, ModalFooter, FormControl, FormLabel, Input, Select, Switch, VStack, Icon
 } from '@chakra-ui/react';
@@ -15,8 +15,8 @@ export default function CRMFieldsPage() {
   const [fields, setFields] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  const [formData, setFormData] = useState({ 
+
+  const [formData, setFormData] = useState({
     id: null, name: '', label: '', type: 'TEXT', required: false, displayOrder: 0, options: ''
   });
   const [isSaving, setIsSaving] = useState(false);
@@ -39,13 +39,13 @@ export default function CRMFieldsPage() {
 
   const handleOpenModal = (field = null) => {
     if (field) {
-      setFormData({ 
-        id: field._id, name: field.name, label: field.label, type: field.type, 
-        required: field.required, displayOrder: field.displayOrder, 
-        options: field.options ? field.options.join(', ') : '' 
+      setFormData({
+        id: field._id, name: field.name, label: field.label, type: field.type,
+        required: field.required, displayOrder: field.displayOrder,
+        options: field.options ? field.options.join(', ') : ''
       });
     } else {
-      setFormData({ 
+      setFormData({
         id: null, name: '', label: '', type: 'TEXT', required: false, displayOrder: 0, options: ''
       });
     }
@@ -61,7 +61,7 @@ export default function CRMFieldsPage() {
       } else {
         payload.options = [];
       }
-      
+
       if (formData.id) {
         await api.put(`/crm-fields/${formData.id}`, payload);
         toast({ title: 'Field updated', status: 'success' });
@@ -166,15 +166,15 @@ export default function CRMFieldsPage() {
             <VStack spacing={4} align="stretch">
               <FormControl isRequired>
                 <FormLabel>Internal Name (no spaces)</FormLabel>
-                <Input value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value.replace(/\s+/g, '_')})} placeholder="e.g. company_size" />
+                <Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value.replace(/\s+/g, '_') })} placeholder="e.g. company_size" />
               </FormControl>
               <FormControl isRequired>
                 <FormLabel>Display Label</FormLabel>
-                <Input value={formData.label} onChange={(e) => setFormData({...formData, label: e.target.value})} placeholder="e.g. Company Size" />
+                <Input value={formData.label} onChange={(e) => setFormData({ ...formData, label: e.target.value })} placeholder="e.g. Company Size" />
               </FormControl>
               <FormControl isRequired>
                 <FormLabel>Field Type</FormLabel>
-                <Select value={formData.type} onChange={(e) => setFormData({...formData, type: e.target.value})}>
+                <Select value={formData.type} onChange={(e) => setFormData({ ...formData, type: e.target.value })}>
                   <option value="TEXT">Text</option>
                   <option value="TEXTAREA">Textarea</option>
                   <option value="DROPDOWN">Dropdown</option>
@@ -184,23 +184,23 @@ export default function CRMFieldsPage() {
                   <option value="NUMBER">Number</option>
                 </Select>
               </FormControl>
-              
+
               {(formData.type === 'DROPDOWN' || formData.type === 'RADIO') && (
                 <FormControl isRequired>
                   <FormLabel>Options (comma separated)</FormLabel>
-                  <Input value={formData.options} onChange={(e) => setFormData({...formData, options: e.target.value})} placeholder="e.g. Small, Medium, Large" />
+                  <Input value={formData.options} onChange={(e) => setFormData({ ...formData, options: e.target.value })} placeholder="e.g. Small, Medium, Large" />
                 </FormControl>
               )}
-              
+
               <Flex gap={6}>
                 <FormControl display="flex" alignItems="center">
                   <FormLabel mb="0">Required?</FormLabel>
-                  <Switch isChecked={formData.required} onChange={(e) => setFormData({...formData, required: e.target.checked})} colorScheme="teal" />
+                  <Switch isChecked={formData.required} onChange={(e) => setFormData({ ...formData, required: e.target.checked })} colorScheme="teal" />
                 </FormControl>
-                
+
                 <FormControl>
                   <FormLabel>Display Order</FormLabel>
-                  <Input type="number" value={formData.displayOrder} onChange={(e) => setFormData({...formData, displayOrder: parseInt(e.target.value) || 0})} />
+                  <Input type="number" value={formData.displayOrder} onChange={(e) => setFormData({ ...formData, displayOrder: parseInt(e.target.value) || 0 })} />
                 </FormControl>
               </Flex>
             </VStack>

@@ -6,7 +6,7 @@ import { config } from '../config/index.js';
 export const protect = async (req, res, next) => {
   try {
     let token;
-    
+
     // Check headers or cookies
     if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
       token = req.headers.authorization.split(' ')[1];

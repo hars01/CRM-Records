@@ -5,6 +5,7 @@ import Cookies from 'js-cookie';
 import { useRouter, usePathname } from 'next/navigation';
 
 const AuthContext = createContext();
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
@@ -25,12 +26,12 @@ export function AuthProvider({ children }) {
         return;
       }
 
-      const res = await fetch('http://localhost:5000/api/v1/auth/me', {
+      const res = await fetch(`${API_URL}/api/v1/auth/me`, {
         headers: {
           'Authorization': `Bearer ${token}`
         }
       });
-      
+
       const data = await res.json();
       if (data.success) {
         setUser(data.data);
